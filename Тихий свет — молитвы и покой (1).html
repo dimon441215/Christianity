@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тихий свет — молитвы и покой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ea;--bg2:#f1e8d4;--card:#fffdf7;--ink:#2d2619;--mute:#7a6c52;--gold:#b0852b;--gold2:#d9b45e;--line:#e4d7b9;--glow:rgba(217,180,94,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120e;--bg2:#1c1913;--card:#211e17;--ink:#f1e9d6;--mute:#a89b80;--gold:#d9b45e;--gold2:#f0d08a;--line:#34301f;--glow:rgba(217,180,94,.22);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14120e;--bg2:#1c1913;--card:#211e17;--ink:#f1e9d6;--mute:#a89b80;--gold:#d9b45e;--gold2:#f0d08a;--line:#34301f;--glow:rgba(217,180,94,.22);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:6px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav b{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--gold);margin-right:auto;white-space:nowrap}
+nav a{color:var(--mute);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--bg2);color:var(--ink)}
+#th{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;width:34px;height:34px;cursor:pointer;flex:none}
+.hero{text-align:center;padding:72px 20px 56px;background:radial-gradient(ellipse at 50% 0,var(--glow),transparent 65%)}
+.cross{width:54px;height:72px;margin:0 auto 22px;position:relative;filter:drop-shadow(0 0 14px var(--glow))}
+.cross:before,.cross:after{content:"";position:absolute;background:linear-gradient(var(--gold2),var(--gold));border-radius:3px}
+.cross:before{left:23px;top:0;width:8px;height:72px}.cross:after{left:0;top:18px;width:54px;height:8px}
+.hero h1{font-size:clamp(40px,8vw,72px);margin:0 0 12px}
+.hero p{max-width:520px;margin:0 auto 26px;color:var(--mute);font-size:18px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1f08;border:0;border-radius:99px;padding:13px 26px;font:500 16px Inter,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 20px var(--glow)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.verse{max-width:640px;margin:36px auto 0;padding:20px 24px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.verse q{font:italic 500 23px/1.4 "Cormorant Garamond",serif;quotes:none;display:block}
+.verse small{color:var(--mute)}
+section{max-width:1040px;margin:0 auto;padding:56px 18px}
+section>h2{font-size:clamp(30px,5vw,44px);margin:0 0 6px;text-align:center}
+section>.sub{text-align:center;color:var(--mute);margin:0 auto 28px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:14px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--gold);color:#241a06;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;cursor:pointer;transition:.2s;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;gap:8px}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px var(--glow);border-color:var(--gold2)}
+.card h3{margin:0;font-size:24px}.card .tag{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.card p{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bg2{background:var(--bg2);max-width:none}.bg2>*{max-width:1040px;margin-left:auto;margin-right:auto}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;text-align:center}
+.panel h3{margin:0 0 6px;font-size:26px}.panel>p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.orb{width:160px;height:160px;margin:18px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));display:grid;place-items:center;color:#2a1f08;font:600 20px "Cormorant Garamond",serif;box-shadow:0 0 50px var(--glow);transition:transform 4s ease-in-out}
+.steps{text-align:left;display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:15px}
+.steps li.done{opacity:.5;text-decoration:line-through}
+.steps b{font:600 22px "Cormorant Garamond",serif;color:var(--gold);width:22px;text-align:center}
+.count{font:600 72px "Cormorant Garamond",serif;color:var(--gold);line-height:1;margin:14px 0}
+.tap{width:130px;height:130px;border-radius:50%;border:2px solid var(--gold);background:var(--bg2);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:.1s}
+.tap:active{transform:scale(.94);background:var(--glow)}
+.verses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.vcard{background:var(--card);border-left:3px solid var(--gold);border-radius:6px 16px 16px 6px;padding:16px 18px}
+.vcard q{quotes:none;font:italic 500 20px/1.4 "Cormorant Garamond",serif;display:block}.vcard small{color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:30px 18px 50px;font-size:14px}
+#rd{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 30px)}
+#rd.open{display:block}
+.rdbar{max-width:680px;margin:0 auto 20px;display:flex;gap:8px;align-items:center}
+.rdbar .sp{margin-right:auto}
+.ib{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;min-width:40px;height:40px;padding:0 14px;cursor:pointer;font:500 15px Inter,sans-serif}
+.rdbody{max-width:680px;margin:0 auto;text-align:center}
+.rdbody h2{font-size:clamp(32px,6vw,48px);margin:0 0 6px}
+.rdtext{font:500 var(--fs,24px)/1.55 "Cormorant Garamond",Georgia,serif;white-space:pre-line;margin:22px 0}
+.src{color:var(--mute);font-size:14px}
+@media (max-width:600px){body{font-size:15px}.hero{padding:30px 16px 28px}.cross{width:34px;height:46px;margin-bottom:12px}.cross:before{left:14px;width:6px;height:46px}.cross:after{top:11px;width:34px;height:6px}.hero h1{font-size:38px;margin-bottom:8px}.hero p{font-size:15px;margin-bottom:16px}.btn{padding:10px 18px;font-size:14px}.verse{margin-top:20px;padding:14px 16px;border-radius:16px}.verse q{font-size:18px}section{padding:28px 14px}section>h2{font-size:28px}section>.sub{font-size:14px;margin-bottom:16px}.chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -14px 16px;padding:0 14px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;padding:7px 13px;flex:none}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:13px;border-radius:14px;gap:4px}.card h3{font-size:18px}.card p{display:none}.card .tag{font-size:10px}.tools,.verses{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -14px;padding:0 14px 8px;scrollbar-width:none}.tools::-webkit-scrollbar,.verses::-webkit-scrollbar{display:none}.panel{flex:0 0 86%;scroll-snap-align:center;padding:18px;border-radius:20px}.panel h3{font-size:22px}.panel>p{font-size:13px;margin-bottom:8px}.orb{width:120px;height:120px;margin:10px auto;font-size:17px}.count{font-size:52px;margin:8px 0}.tap{width:104px;height:104px;font-size:13px}.steps li{padding:8px 12px;font-size:14px}.vcard{flex:0 0 80%;scroll-snap-align:center;padding:14px}.vcard q{font-size:18px}footer{padding:16px 16px 36px;font-size:12px}.rdtext{margin:14px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><b>Тихий свет</b><a href="#prayers">Молитвы</a><a href="#calm">Покой</a><a href="#word">Слово</a><button id="th" aria-label="Тема">◐</button></nav>
+
+<header class="hero">
+  <div class="cross"></div>
+  <h1>Тихий свет</h1>
+  <p>Молитвы на каждый день и на трудные часы — и простые способы выдохнуть, собраться и вернуться к себе.</p>
+  <a class="btn" href="#prayers">Найти молитву</a> <a class="btn ghost" href="#calm">Мне тревожно</a>
+  <div class="verse"><q id="vt"></q><small id="vr"></small></div>
+</header>
+
+<section id="prayers">
+  <h2>Молитвы</h2>
+  <p class="sub">Выберите случай — откроется молитва для чтения. Можно сохранять любимые.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="calm" class="bg2">
+  <h2>Прийти в себя</h2>
+  <p class="sub">Когда тревога, страх или усталость — начните с одного из этих способов. Они занимают пару минут.</p>
+  <div class="tools">
+    <div class="panel">
+      <h3>Дыхание и покой</h3>
+      <p>Вдох 4 — пауза 4 — выдох 6. Повторяйте в такт кругу.</p>
+      <div class="orb" id="orb">Готовы?</div>
+      <button class="btn" id="bb">Начать</button>
+    </div>
+    <div class="panel">
+      <h3>Иисусова молитва</h3>
+      <p>«Господи, Иисусе Христе, Сыне Божий, помилуй мя». На вдохе — первая часть, на выдохе — вторая. Нажимайте на каждое повторение.</p>
+      <div class="count" id="cn">0</div>
+      <button class="tap" id="tp">Молитва<br>прочитана</button>
+      <div style="margin-top:14px"><button class="btn ghost" id="rs">Сначала</button></div>
+    </div>
+    <div class="panel">
+      <h3>Вернуться в «здесь и сейчас»</h3>
+      <p>Отмечайте шаги по очереди и благодарите Бога за каждый.</p>
+      <ul class="steps" id="gr"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="word">
+  <h2>Слово утешения</h2>
+  <p class="sub">Короткие строки из Писания, к которым можно вернуться в любой момент.</p>
+  <div class="verses" id="vs"></div>
+</section>
+
+<footer>Молитва — это разговор с Богом, а не формула. Если вам очень тяжело, поговорите со священником, близким человеком или специалистом.</footer>
+
+<div id="rd" role="dialog" aria-modal="true">
+  <div class="rdbar">
+    <button class="ib" id="cl">← Назад</button><span class="sp"></span>
+    <button class="ib" id="fm" aria-label="Меньше">А−</button>
+    <button class="ib" id="fp" aria-label="Больше">А+</button>
+    <button class="ib" id="fv" aria-label="В избранное">☆</button>
+  </div>
+  <div class="rdbody"><div class="tag" id="rt" style="color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase"></div><h2 id="rh"></h2><div class="rdtext" id="rx"></div><div class="src" id="rs2"></div></div>
+</div>
+
+<script>
+const P=[
+{id:"otche",c:"Основные",t:"Отче наш",s:"Молитва Господня (Мф 6:9–13)",x:"Отче наш, Иже еси на небесех!\nДа святится имя Твое,\nда приидет Царствие Твое,\nда будет воля Твоя,\nяко на небеси и на земли.\nХлеб наш насущный даждь нам днесь;\nи остави нам долги наша,\nякоже и мы оставляем должником нашим;\nи не введи нас во искушение,\nно избави нас от лукаваго."},
+{id:"tsar",c:"Основные",t:"Царю Небесный",s:"Молитва Святому Духу, начало молитвенного правила",x:"Царю Небесный, Утешителю, Душе истины,\nИже везде сый и вся исполняй,\nСокровище благих и жизни Подателю,\nприиди и вселися в ны,\nи очисти ны от всякия скверны,\nи спаси, Блаже, души наша."},
+{id:"morning",c:"Утро",t:"Утренняя молитва",s:"Своими словами",x:"Господи, благодарю Тебя за этот новый день.\nБлагослови мои дела, мысли и слова.\nДай мне терпения с людьми, мудрости в решениях\nи тихое сердце в любых обстоятельствах.\nВедь меня Твоим путём. Аминь."},
+{id:"evening",c:"Вечер",t:"Вечерняя молитва",s:"Своими словами",x:"Слава Тебе, Господи, за прожитый день.\nПрости мне то, чем я согрешил делом, словом и помышлением.\nДай мне покойный сон, сохрани моих близких\nи утром пробуди с благодарностью. Аминь."},
+{id:"meal",c:"Еда",t:"Перед трапезой",s:"Традиционная молитва",x:"Очи всех на Тя, Господи, уповают,\nи Ты даеши им пищу во благовремении;\nоткрываеши Ты щедрую руку Твою\nи исполняеши всякое животное благоволения."},
+{id:"anx",c:"Тревога",t:"В тревоге",s:"Своими словами",x:"Господи, у меня тревожно на сердце,\nи я отдаю Тебе всё, что не могу удержать.\nТы знаешь, чего я боюсь, и Ты рядом.\nДай мне мир, который не зависит от обстоятельств.\nМоё будущее — в Твоих руках. Аминь."},
+{id:"ps22",c:"Тревога",t:"Господь — Пастырь мой",s:"Псалом 22, синодальный перевод",x:"Господь — Пастырь мой; я ни в чём не буду нуждаться:\nОн покоит меня на злачных пажитях\nи водит меня к водам тихим,\nподкрепляет душу мою,\nнаправляет меня на стезю правды ради имени Своего.\nЕсли я пойду и долиною смертной тени,\nне убоюсь зла, потому что Ты со мною;\nТвой жезл и Твой посох — они успокаивают меня."},
+{id:"ps90",c:"Страх",t:"Живый в помощи Вышняго",s:"Псалом 90, начало",x:"Живый в помощи Вышняго,\nв крове Бога Небеснаго водворится.\nРечет Господеви: Заступник мой еси и прибежище мое,\nБог мой, и уповаю на Него."},
+{id:"fear",c:"Страх",t:"Когда страшно",s:"Своими словами",x:"Господи, мне страшно, но я помню: Ты со мной.\nПокрой меня Своей защитой,\nдай мне смелость сделать следующий шаг\nи веру, что Ты не оставишь. Аминь."},
+{id:"grief",c:"Скорбь",t:"В горе и утрате",s:"Своими словами",x:"Господи, мне больно, и у меня нет слов.\nУтешь меня, как Ты один умеешь.\nУпокой души ушедших, а нас — укрепи надеждой на воскресение.\nНе оставляй меня в этой тишине. Аминь."},
+{id:"grat",c:"Благодарность",t:"Благодарение",s:"Своими словами",x:"Благодарю Тебя, Господи, за жизнь,\nза близких, за хлеб и крышу над головой,\nза то, что видно мне, и за то, что Ты хранишь незримо.\nСлава Тебе за всё. Аминь."},
+{id:"rep",c:"Покаяние",t:"Покаянная молитва",s:"Своими словами",x:"Господи, я согрешил перед Тобой и людьми.\nПрости меня и помоги исправить, что можно исправить.\nДай мне силы не повторять и милость начать заново.\nПомилуй меня по Твоей любви. Аминь."},
+{id:"fam",c:"Близкие",t:"О семье и близких",s:"Своими словами",x:"Господи, храни моих родных и друзей.\nДай нам согласие, терпение и тепло друг к другу.\nПомоги тем, кто болен, одинок или в пути.\nБлагослови наш дом. Аминь."},
+{id:"work",c:"Дела",t:"Перед делом, учёбой, работой",s:"Своими словами",x:"Господи, благослови моё начинание.\nДай ясный ум, трудолюбие и честность.\nПусть дело будет на пользу людям и во славу Твою.\nАминь."},
+{id:"jesus",c:"Основные",t:"Иисусова молитва",s:"Краткая молитва сердца",x:"Господи, Иисусе Христе, Сыне Божий,\nпомилуй мя, грешнаго."}
+];
+const V=[
+["Придите ко Мне, все труждающиеся и обременённые, и Я успокою вас.","Мф 11:28"],
+["Не бойся, ибо Я с тобою; не смущайся, ибо Я Бог твой.","Ис 41:10"],
+["Ни о чём не заботьтесь, но во всякой молитве открывайте Богу свои желания, и мир Божий соблюдёт ваши сердца.","Фил 4:6–7"],
+["Всё упование ваше возложите на Него, ибо Он печётся о вас.","1 Пет 5:7"],
+["Господь — свет мой и спасение моё: кого мне бояться?","Пс 26:1"],
+["Мир оставляю вам, мир Мой даю вам; не так, как мир даёт, Я даю вам.","Ин 14:27"]
+];
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let fav=ls.get("fav",[]),cat="Все",cur=null,fs=ls.get("fs",24);
+// verse of day
+const dv=V[Math.floor(Date.now()/864e5)%V.length];$("#vt").textContent="«"+dv[0]+"»";$("#vr").textContent=dv[1];
+$("#vs").innerHTML=V.map(v=>`<div class="vcard"><q>«${v[0]}»</q><small>${v[1]}</small></div>`).join("");
+// chips and grid
+const cats=["Все","Избранное",...new Set(P.map(p=>p.c))];
+function chips(){$("#chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function grid(){const l=P.filter(p=>cat=="Все"||(cat=="Избранное"?fav.includes(p.id):p.c==cat));
+$("#grid").innerHTML=l.length?l.map(p=>`<button class="card" data-id="${p.id}"><span class="tag">${p.c}${fav.includes(p.id)?" · ★":""}</span><h3>${p.t}</h3><p>${p.x.replace(/\n/g," ")}</p></button>`).join(""):'<p class="sub" style="grid-column:1/-1">Пока пусто — отметьте молитву звёздочкой.</p>'}
+$("#chips").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;chips();grid()}};
+$("#grid").onclick=e=>{const b=e.target.closest(".card");if(b)open(b.dataset.id)};
+function open(id){cur=P.find(p=>p.id==id);$("#rt").textContent=cur.c;$("#rh").textContent=cur.t;$("#rx").textContent=cur.x;$("#rs2").textContent=cur.s;$("#rd").classList.add("open");$("#rd").scrollTop=0;document.body.style.overflow="hidden";star();size()}
+function close(){$("#rd").classList.remove("open");document.body.style.overflow=""}
+function star(){$("#fv").textContent=fav.includes(cur.id)?"★":"☆"}
+function size(){$("#rx").style.setProperty("--fs",fs+"px")}
+$("#cl").onclick=close;document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
+$("#fv").onclick=()=>{fav=fav.includes(cur.id)?fav.filter(x=>x!=cur.id):[...fav,cur.id];ls.set("fav",fav);star();grid()};
+$("#fm").onclick=()=>{fs=Math.max(18,fs-2);ls.set("fs",fs);size()};
+$("#fp").onclick=()=>{fs=Math.min(40,fs+2);ls.set("fs",fs);size()};
+chips();grid();
+// breathing
+let bt=null,on=false;
+const ph=[["Вдох",4,1.35],["Пауза",4,1.35],["Выдох",6,1]];
+function step(i){if(!on)return;const[n,s,sc]=ph[i];const o=$("#orb");o.textContent=n;o.style.transitionDuration=s+"s";o.style.transform="scale("+sc+")";bt=setTimeout(()=>step((i+1)%3),s*1000)}
+$("#bb").onclick=()=>{on=!on;$("#bb").textContent=on?"Остановить":"Начать";clearTimeout(bt);if(on)step(0);else{$("#orb").textContent="Готовы?";$("#orb").style.transform="scale(1)"}};
+// counter
+let n=ls.get("cn",0);$("#cn").textContent=n;
+$("#tp").onclick=()=>{n++;$("#cn").textContent=n;ls.set("cn",n);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
+$("#rs").onclick=()=>{n=0;$("#cn").textContent=0;ls.set("cn",0)};
+// grounding
+const G=["Назовите 5 вещей, которые видите","Почувствуйте 4 предмета, которых касаетесь","Услышьте 3 звука вокруг","Заметьте 2 запаха","Отметьте 1 вкус во рту — и скажите: «Господи, я здесь, и Ты здесь»"];
+$("#gr").innerHTML=G.map((g,i)=>`<li><b>${5-i}</b>${g}</li>`).join("");
+$("#gr").onclick=e=>{const l=e.target.closest("li");if(l)l.classList.toggle("done")};
+// theme
+$("#th").onclick=()=>{const r=document.documentElement;const d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+</script>
+</body>
+</html>
